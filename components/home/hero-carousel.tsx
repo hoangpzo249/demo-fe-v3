@@ -212,185 +212,223 @@ export function HeroCarousel({ featured }: HeroCarouselProps) {
 
       {/* ══════════════════════════════════════════════════════════
           DESKTOP  (lg and up)
-          Left: single tall cover card with nav arrows.
-          Right: structured info + cover thumbnail strip.
-          No blurred banner noise — clean and editorial.
+          Original immersive style: banner fills the section,
+          text anchored bottom-left, cover art bottom-right,
+          thumbnail nav along the bottom edge.
       ══════════════════════════════════════════════════════════ */}
-      <div className="hidden lg:grid lg:grid-cols-[auto_1fr] items-center gap-10 xl:gap-14 container mx-auto px-6 xl:px-8 max-w-7xl py-10">
+      <div className="hidden lg:block relative overflow-hidden h-[68vh] max-h-[760px] min-h-[520px]">
 
-        {/* ── Cover card ── */}
-        <div
-          className="relative flex-shrink-0"
-          style={{ width: 'clamp(210px, 18vw, 268px)' }}
-        >
-          {/* Soft ambient glow behind the card */}
-          <div className="absolute -inset-10 bg-accent-primary/10 blur-3xl rounded-full -z-10 pointer-events-none" />
-
-          {/* Progress bar sits on top of the card */}
-          <div className="absolute top-0 inset-x-0 h-[2px] z-20 rounded-t-2xl overflow-hidden bg-white/10">
-            <div className="h-full bg-accent-primary" style={{ width: `${progress}%` }} />
-          </div>
-
-          {/* Card itself */}
-          <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl shadow-black/35 ring-1 ring-white/10">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`dc-${idx}`}
-                className="absolute inset-0"
-                initial={{ opacity: 0, scale: 1.06 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.45, ease: 'easeOut' }}
-              >
-                <Image
-                  src={manga.coverImage}
-                  alt={manga.title}
-                  fill
-                  className="object-cover object-top"
-                  sizes="268px"
-                  priority
-                />
-                {/* Book spine depth */}
-                <div className="absolute inset-0 shadow-[inset_6px_0_18px_rgba(0,0,0,0.38)]" />
-                {/* Status badge inside the cover at the bottom */}
-                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent pt-8 pb-3 px-3">
-                  <span className={`text-[10px] font-bold uppercase tracking-widest px-2 py-[3px] rounded-md border ${status.cls}`}>
-                    {status.label}
-                  </span>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Prev / Next floating on either side of the card */}
-          <button
-            onClick={prev}
-            aria-label="Previous"
-            className="absolute -left-5 top-1/2 -translate-y-1/2 z-10 p-2.5 rounded-full glass text-text-secondary hover:text-text-primary hover:bg-white/10 transition-all shadow-md"
+        {/* ── Animated banner background ── */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`dbg-${idx}`}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.7 }}
           >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            onClick={next}
-            aria-label="Next"
-            className="absolute -right-5 top-1/2 -translate-y-1/2 z-10 p-2.5 rounded-full glass text-text-secondary hover:text-text-primary hover:bg-white/10 transition-all shadow-md"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
+            <Image
+              src={manga.bannerImage}
+              alt=""
+              fill
+              className="object-cover object-center"
+              sizes="100vw"
+              priority
+              aria-hidden
+            />
+            {/* Uniform dark veil — keeps image readable as atmosphere, not distraction */}
+            <div className="absolute inset-0 bg-black/30" />
+            {/* Bottom: text zone needs maximum contrast */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+            {/* Left: text column opaque, right: banner bleeds through */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
+            {/* Top: blends with site header chrome */}
+            <div className="absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-black/50 to-transparent" />
+          </motion.div>
+        </AnimatePresence>
+
+        {/* ── Thin progress bar ── */}
+        <div className="absolute top-0 inset-x-0 h-[2px] z-30 bg-white/10">
+          <div className="h-full bg-gradient-accent" style={{ width: `${progress}%` }} />
         </div>
 
-        {/* ── Info panel ── */}
-        <div className="min-w-0">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`dinfo-${idx}`}
-              initial={{ opacity: 0, x: 16 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -12 }}
-              transition={{ duration: 0.38, ease: [0.25, 0.46, 0.45, 0.94] }}
-            >
-              {/* Eyebrow label */}
-              <p className="text-[11px] font-bold uppercase tracking-widest text-accent-primary mb-3">
-                Featured
-              </p>
+        {/* ── All content anchored to bottom ── */}
+        <div className="absolute inset-0 z-10 flex flex-col justify-end container mx-auto px-6 xl:px-8 max-w-7xl">
 
-              {/* Badges */}
-              <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className={`text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg border ${status.cls}`}>
-                  {status.label}
-                </span>
-                <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg border border-accent-primary/30 bg-accent-primary/10 text-accent-primary">
-                  {manga.type}
-                </span>
-                {manga.genres.slice(0, 3).map(g => (
-                  <span key={g} className="text-[11px] px-2.5 py-1 rounded-lg border border-border-subtle bg-bg-tertiary text-text-muted">
-                    {g}
-                  </span>
-                ))}
-              </div>
+          {/* Main row: text left · cover right */}
+          <div className="flex items-end gap-10 xl:gap-14 pb-5">
 
-              {/* Title */}
-              <h1 className="font-heading text-[1.85rem] xl:text-[2.15rem] font-bold text-text-primary leading-tight tracking-tight mb-3 max-w-lg">
-                {manga.title}
-              </h1>
-
-              {/* Stats */}
-              <div className="flex flex-wrap items-center gap-4 mb-3 text-sm text-text-muted">
-                <span className="flex items-center gap-1.5 text-amber-400 font-semibold">
-                  <Star className="w-3.5 h-3.5 fill-current" />
-                  {manga.rating.toFixed(1)}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <BookOpen className="w-3.5 h-3.5" />
-                  {manga.totalChapters} chapters
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Eye className="w-3.5 h-3.5" />
-                  {fmt(manga.viewCount)} views
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Bookmark className="w-3.5 h-3.5" />
-                  {fmt(manga.bookmarkCount)}
-                </span>
-              </div>
-
-              {/* Synopsis */}
-              <p className="text-text-secondary text-sm leading-relaxed line-clamp-3 mb-5 max-w-lg">
-                {manga.synopsis}
-              </p>
-
-              {/* CTA buttons */}
-              <div className="flex items-center gap-3 mb-7">
-                <Link
-                  href={`/manga/${manga.slug}/${manga.chapters[0]?.id}`}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-accent text-white font-semibold text-sm hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-accent-primary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
+            {/* ── Text column ── */}
+            <div className="flex-1 min-w-0">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`dtext-${idx}`}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
                 >
-                  <BookOpen className="w-4 h-4 flex-shrink-0" />
-                  Start Reading
-                </Link>
-                <Link
-                  href={`/manga/${manga.slug}`}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl glass text-text-primary font-semibold text-sm hover:bg-white/10 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
-                >
-                  View Details
-                </Link>
-              </div>
+                  {/* Eyebrow */}
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-accent-secondary mb-3">
+                    Featured
+                  </p>
 
-              {/* Cover thumbnail strip — the natural navigation for a reading site */}
-              <div className="flex items-center gap-2.5">
-                {featured.map((item, i) => (
-                  <button
-                    key={item.id}
-                    onClick={() => goTo(i)}
-                    aria-label={item.title}
-                    aria-current={i === idx ? 'true' : undefined}
-                    title={item.title}
-                    className={[
-                      'relative flex-shrink-0 rounded-lg overflow-hidden transition-all duration-300',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary',
-                      i === idx
-                        ? 'ring-2 ring-accent-primary shadow-md shadow-accent-primary/20 scale-105 opacity-100'
-                        : 'opacity-40 hover:opacity-75 hover:scale-[1.05]',
-                    ].join(' ')}
-                    style={{ width: '48px', aspectRatio: '3/4' }}
+                  {/* Badges */}
+                  <div className="flex flex-wrap items-center gap-2 mb-3">
+                    <span className={`text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg border ${status.cls}`}>
+                      {status.label}
+                    </span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg border border-accent-primary/40 bg-accent-primary/15 text-accent-primary">
+                      {manga.type}
+                    </span>
+                    {manga.genres.slice(0, 3).map(g => (
+                      <span key={g} className="text-[11px] px-2.5 py-1 rounded-lg border border-white/15 bg-white/8 text-white/65">
+                        {g}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Title */}
+                  <h1 className="font-heading text-4xl xl:text-5xl font-bold text-white leading-tight tracking-tight mb-3 max-w-2xl drop-shadow-lg">
+                    {manga.title}
+                  </h1>
+
+                  {/* Stats */}
+                  <div className="flex flex-wrap items-center gap-5 mb-3 text-sm text-white/55">
+                    <span className="flex items-center gap-1.5 text-amber-400 font-semibold">
+                      <Star className="w-3.5 h-3.5 fill-current" />
+                      {manga.rating.toFixed(1)}
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <BookOpen className="w-3.5 h-3.5" />
+                      {manga.totalChapters} chapters
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <Eye className="w-3.5 h-3.5" />
+                      {fmt(manga.viewCount)} views
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <Bookmark className="w-3.5 h-3.5" />
+                      {fmt(manga.bookmarkCount)}
+                    </span>
+                  </div>
+
+                  {/* Synopsis */}
+                  <p className="text-white/60 text-sm leading-relaxed line-clamp-2 mb-5 max-w-xl drop-shadow-sm">
+                    {manga.synopsis}
+                  </p>
+
+                  {/* CTA buttons */}
+                  <div className="flex items-center gap-3">
+                    <Link
+                      href={`/manga/${manga.slug}/${manga.chapters[0]?.id}`}
+                      className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-gradient-accent text-white font-semibold text-sm hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg shadow-accent-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      <BookOpen className="w-4 h-4 flex-shrink-0" />
+                      Start Reading
+                    </Link>
+                    <Link
+                      href={`/manga/${manga.slug}`}
+                      className="inline-flex items-center gap-2 px-7 py-3 rounded-xl border border-white/20 bg-white/8 text-white font-semibold text-sm hover:bg-white/15 active:scale-[0.98] transition-all backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      View Details
+                    </Link>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* ── Cover card ── */}
+            <div className="flex-shrink-0 pb-1">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`dcover-${idx}`}
+                  className="relative"
+                  initial={{ opacity: 0, scale: 0.92, y: 14 }}
+                  animate={{ opacity: 1, scale: 1,    y: 0  }}
+                  exit={{    opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
+                >
+                  {/* Soft glow behind the book */}
+                  <div className="absolute -inset-6 bg-accent-primary/20 blur-2xl rounded-full pointer-events-none" />
+                  {/* Cover */}
+                  <div
+                    className="relative rounded-xl overflow-hidden shadow-2xl shadow-black/60 ring-1 ring-white/15"
+                    style={{ width: 'clamp(148px, 13vw, 196px)', aspectRatio: '3/4' }}
                   >
                     <Image
-                      src={item.coverImage}
-                      alt={item.title}
+                      src={manga.coverImage}
+                      alt={manga.title}
                       fill
                       className="object-cover object-top"
-                      sizes="48px"
+                      sizes="196px"
+                      priority
                     />
-                  </button>
-                ))}
-                <span className="ml-1 text-xs text-text-muted tabular-nums">
-                  {idx + 1} / {total}
-                </span>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
+                    {/* Book spine shadow */}
+                    <div className="absolute inset-0 shadow-[inset_6px_0_16px_rgba(0,0,0,0.45)]" />
+                    {/* Status chip at bottom of cover */}
+                    <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/75 to-transparent pt-8 pb-2.5 px-2.5">
+                      <span className={`text-[10px] font-bold uppercase tracking-widest px-1.5 py-[3px] rounded border ${status.cls}`}>
+                        {status.label}
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
 
+          {/* ── Thumbnail navigation strip ── */}
+          <div className="flex items-center gap-2 pb-5">
+            <button
+              onClick={prev}
+              aria-label="Previous"
+              className="flex-shrink-0 p-1.5 rounded-lg bg-white/10 text-white/55 hover:bg-white/20 hover:text-white transition-all"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            {featured.map((item, i) => (
+              <button
+                key={item.id}
+                onClick={() => goTo(i)}
+                aria-label={item.title}
+                aria-current={i === idx ? 'true' : undefined}
+                title={item.title}
+                className={[
+                  'relative flex-shrink-0 rounded-md overflow-hidden transition-all duration-300',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white',
+                  i === idx
+                    ? 'ring-2 ring-white/70 shadow-lg scale-[1.07] opacity-100'
+                    : 'opacity-40 hover:opacity-70 hover:scale-[1.04]',
+                ].join(' ')}
+                style={{ width: '48px', aspectRatio: '3/4' }}
+              >
+                <Image
+                  src={item.coverImage}
+                  alt={item.title}
+                  fill
+                  className="object-cover object-top"
+                  sizes="48px"
+                />
+              </button>
+            ))}
+
+            <button
+              onClick={next}
+              aria-label="Next"
+              className="flex-shrink-0 p-1.5 rounded-lg bg-white/10 text-white/55 hover:bg-white/20 hover:text-white transition-all"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+
+            <span className="ml-2 text-xs text-white/35 tabular-nums">
+              {idx + 1} / {total}
+            </span>
+          </div>
+
+        </div>
       </div>
     </section>
   );
