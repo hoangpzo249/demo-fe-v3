@@ -34,8 +34,8 @@ const generateManga = (
   chapterCount: number
 ): MangaTitle => {
   const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  const coverColor = Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
-  const bannerColor = Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+  const coverSeed = `${slug}-cover`;
+  const bannerSeed = `${slug}-banner`;
   
   return {
     id,
@@ -48,8 +48,8 @@ const generateManga = (
     author: `Author of ${title}`,
     artist: `Artist of ${title}`,
     synopsis: `This is a thrilling story about ${title}. It follows the journey of a young protagonist who discovers a hidden power. Along the way, they face numerous challenges, make lifelong friends, and uncover secrets that could change the world forever. Will they succeed in their quest? Read to find out!`,
-    coverImage: `https://placehold.co/600x800/${coverColor}/ffffff?text=${encodeURIComponent(title)}`,
-    bannerImage: `https://placehold.co/1920x600/${bannerColor}/ffffff?text=${encodeURIComponent(title + ' Banner')}`,
+    coverImage: `https://picsum.photos/seed/${encodeURIComponent(coverSeed)}/600/800`,
+    bannerImage: `https://picsum.photos/seed/${encodeURIComponent(bannerSeed)}/1920/600`,
     rating: Number((Math.random() * 1.5 + 3.5).toFixed(1)), // 3.5 - 5.0
     viewCount: Math.floor(Math.random() * 1000000) + 10000,
     bookmarkCount: Math.floor(Math.random() * 50000) + 1000,
