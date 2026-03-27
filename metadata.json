@@ -1,0 +1,5 @@
+{
+  "name": "MangaVerse",
+  "description": "A premium, mobile-first manga, manhwa, and manhua reading website with a cinematic UI, customizable reader, and offline-first state management.",
+  "requestFramePermissions": []
+}
