@@ -17,14 +17,14 @@ export function TrendingSection({ trending }: TrendingSectionProps) {
   if (!trending.length) return null;
 
   return (
-    <section className="py-12 sm:py-16">
+    <section className="py-8 sm:py-10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-accent-primary/10 text-accent-primary">
-              <Flame className="w-6 h-6 fill-current" />
+        <div className="flex items-center justify-between mb-5">
+          <div className="flex items-center gap-2.5">
+            <div className="p-1.5 rounded-lg bg-accent-primary/10 text-accent-primary">
+              <Flame className="w-4 h-4 fill-current" />
             </div>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-text-primary">
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-text-primary">
               Trending Now
             </h2>
           </div>
@@ -40,7 +40,7 @@ export function TrendingSection({ trending }: TrendingSectionProps) {
         <div className="relative -mx-4 sm:mx-0">
           <div 
             ref={scrollRef}
-            className="flex overflow-x-auto gap-4 sm:gap-6 pb-8 px-4 sm:px-0 snap-x snap-mandatory scrollbar-hide"
+            className="flex overflow-x-auto gap-3 sm:gap-4 pb-4 px-4 sm:px-0 snap-x snap-mandatory scrollbar-hide"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {trending.map((manga, index) => (
@@ -50,7 +50,7 @@ export function TrendingSection({ trending }: TrendingSectionProps) {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ delay: index * 0.1 }}
-                className="w-[160px] sm:w-[200px] lg:w-[240px] shrink-0 snap-start"
+                className="w-[148px] sm:w-[176px] lg:w-[200px] shrink-0 snap-start"
               >
                 <MangaCard manga={manga} showRank={index + 1} />
               </motion.div>

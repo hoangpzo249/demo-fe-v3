@@ -14,14 +14,14 @@ export function RecentUpdates({ updates }: RecentUpdatesProps) {
   if (!updates.length) return null;
 
   return (
-    <section className="py-12 sm:py-16 bg-bg-secondary/50 border-y border-border-subtle">
+    <section className="py-8 sm:py-10 bg-bg-secondary/50 border-y border-border-subtle">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-accent-secondary/10 text-accent-secondary">
-              <Clock className="w-6 h-6" />
+        <div className="flex items-center justify-between mb-5">
+          <div className="flex items-center gap-2.5">
+            <div className="p-1.5 rounded-lg bg-accent-secondary/10 text-accent-secondary">
+              <Clock className="w-4 h-4" />
             </div>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-text-primary">
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-text-primary">
               Latest Updates
             </h2>
           </div>
@@ -34,7 +34,7 @@ export function RecentUpdates({ updates }: RecentUpdatesProps) {
           </Link>
         </div>
 
-        <MangaGrid mangas={updates.slice(0, 12)} layout="grid" />
+        <MangaGrid mangas={updates.slice(0, 8)} layout="grid" />
       </div>
     </section>
   );

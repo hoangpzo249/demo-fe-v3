@@ -17,14 +17,14 @@ export function GenreSpotlight({ mangas, genre }: GenreSpotlightProps) {
   if (!filtered.length) return null;
 
   return (
-    <section className="py-12 sm:py-16">
+    <section className="py-8 sm:py-10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-success/10 text-success">
-              <Sparkles className="w-6 h-6" />
+        <div className="flex items-center justify-between mb-5">
+          <div className="flex items-center gap-2.5">
+            <div className="p-1.5 rounded-lg bg-success/10 text-success">
+              <Sparkles className="w-4 h-4" />
             </div>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-text-primary">
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-text-primary">
               Spotlight: <span className="text-gradient">{genre}</span>
             </h2>
           </div>
@@ -37,7 +37,7 @@ export function GenreSpotlight({ mangas, genre }: GenreSpotlightProps) {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6">
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3 sm:gap-4">
           {filtered.map((manga, index) => (
             <motion.div 
               key={manga.id}
